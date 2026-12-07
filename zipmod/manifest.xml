@@ -2,7 +2,7 @@
 <manifest schema-ver="1">
 	<guid>com.dowond.kkspread.spreadwave</guid>
 	<name>SpreadWave</name>
-	<version>1.1.0</version>
+	<version>1.2.0</version>
 	<author>Dowond</author>
 	<description>Two-layer spread/ripple shader: main texture stays untouched, a moving brightness wave (radial / linear / symmetric / fan) brightens it, with speed easing, peak shape, brightness decay, breath and hue-preserving glow</description>
 	<website></website>
@@ -20,6 +20,8 @@
 			<Property Name="ColorMul" Type="Color" DefaultValue="1,1,1,1" Category="1 颜色" />
 			<Property Name="Brightness" Type="Float" Range="0,3" DefaultValue="1" Category="1 颜色" />
 			<Property Name="GlowBrightness" Type="Float" Range="0,3" DefaultValue="1" Category="1 颜色" />
+			<Property Name="GlowMaskTex" Type="Texture" Category="1 颜色" />
+			<Property Name="GlowMaskStrength" Type="Float" Range="0,1" DefaultValue="0" Category="1 颜色" />
 			<Property Name="HuePreserve" Type="Float" Range="0,1" DefaultValue="0.85" Category="1 颜色" />
 			<Property Name="Opacity" Type="Float" Range="0,1" DefaultValue="1" Category="1 颜色" />
 

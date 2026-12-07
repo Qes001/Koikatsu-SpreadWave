@@ -14,6 +14,7 @@
 ```hlsl
 base = MainTex.rgb × BaseLevel                       // 第一层: 主纹理, 带 alpha 的贴图直接用
 glow = gradient(c) × peak × RingStrength × GlowBrightness × decay × breath   // 第二层: 亮度波峰, 越外越暗, breath = 1 + Pulse × sin(...)
+glow = glow × lerp(1, GlowMaskTex.R, GlowMaskStrength)   // 亮度层遮罩: 按主纹理 UV 采样, 只让贴图亮区出现波峰
 col  = (base + glow) × Brightness × ColorMul
 col  = lerp(saturate(col), col / max(col), HuePreserve)   // 过曝时保色相, 亮部不冲成白
 alpha = Opacity × MainTex.a × lerp(1, peak × RingStrength, WaveAlpha)

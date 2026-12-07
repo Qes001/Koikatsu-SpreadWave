@@ -1,5 +1,5 @@
 // SpreadWave —— 动态扩散（波纹）着色器
-// 三种扩散模式，共用同一套波峰/颜色/衰减模型:
+// 四种扩散模式，共用同一套波峰/颜色/衰减模型:
 //   Radial     径向, 石子入水: 半径方向 0 -> 1
 //   Linear     线性, 等相位面是垂直于 _Angle 的直线, 从一侧扫到另一侧
 //   Symmetric  对称, 从中轴线 (过 _Center、方向 _Angle) 同时向两侧扩散
@@ -19,6 +19,8 @@
 //   第一层 主纹理 _MainTex, 原样保留(RGB × _BaseLevel), A 通道决定透明度
 //   第二层 扩散亮度层, 波峰处按 _ColorA/_ColorB(或 _ColorTex) 叠加提亮, 越外越暗
 //   亮度分三级: _BaseLevel 管主纹理层, _GlowBrightness 管扩散层, _Brightness 管整体输出
+//   亮度层遮罩 _GlowMaskTex: 按主纹理 UV 采样 R 通道, 只让贴图上的亮区出现波峰
+//   (_GlowMaskStrength = 0 时遮罩不生效, 与旧材质行为一致)
 //   最终 col = (主纹理 + 亮度层) × _Brightness × _ColorMul
 //   波峰不会抹掉主纹理, 只是把它提亮
 //
@@ -43,6 +45,8 @@ Shader "SpreadWave"
         _ColorMul ("Tint", Color) = (1, 1, 1, 1)
         _Brightness ("Total Brightness", Range(0, 3)) = 1
         _GlowBrightness ("Glow Layer Brightness", Range(0, 3)) = 1
+        _GlowMaskTex ("Glow Layer Mask (R = show glow)", 2D) = "white" {}
+        _GlowMaskStrength ("Glow Layer Mask Strength", Range(0, 1)) = 0
         _HuePreserve ("Keep Hue When Bright", Range(0, 1)) = 0.85
         _Opacity ("Opacity", Range(0, 1)) = 1
 
@@ -107,6 +111,7 @@ Shader "SpreadWave"
             sampler2D _ColorTex;
             sampler2D _MainTex;
             sampler2D _CenterTex;
+            sampler2D _GlowMaskTex;
             float4 _MainTex_ST;
             float _CenterTexStrength;
             float4 _ColorA;
@@ -132,6 +137,7 @@ Shader "SpreadWave"
             float _RingGap;
             float _RingSharpness;
             float _GlowBrightness;
+            float _GlowMaskStrength;
             float _HuePreserve;
             float _Pulse;
             float _PulseSpeed;
@@ -324,6 +330,11 @@ Shader "SpreadWave"
                 // 呼吸: 波峰层亮度按正弦起伏, 0 = 不呼吸
                 float breath = 1.0 + _Pulse * sin(_Time.y * max(_PulseSpeed, 0.001) * 6.2831853);
                 half3 glow = grad * (peak * _RingStrength) * _GlowBrightness * decay * max(breath, 0.0);
+
+                // ---- 亮度层遮罩: 按主纹理 UV 采样, R 通道决定这块地方能出多少亮度层 ----
+                // 白 = 全亮(默认), 黑 = 完全没有波峰, 灰 = 按比例减弱; Strength = 0 时不生效
+                half gmask = tex2D(_GlowMaskTex, uv * _MainTex_ST.xy + _MainTex_ST.zw).r;
+                glow *= lerp(1.0, gmask, saturate(_GlowMaskStrength));
 
                 half3 col = (baseCol + glow) * _Brightness * _ColorMul.rgb;
 
