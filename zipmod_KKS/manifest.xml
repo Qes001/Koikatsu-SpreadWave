@@ -4,7 +4,7 @@
 	<name>SpreadWave (KKS)</name>
 	<version>1.1.0</version>
 	<author>Dowond</author>
-	<description>Two-layer spread/ripple shader for Koikatsu Sunshine: main texture stays untouched, a moving brightness wave (radial / linear / symmetric) brightens it, with speed easing, peak shape, brightness decay and color ramp</description>
+	<description>Two-layer spread/ripple shader for Koikatsu Sunshine: main texture stays untouched, a moving brightness wave (radial / linear / symmetric / fan) brightens it, with speed easing, peak shape, brightness decay, breath and hue-preserving glow</description>
 	<website></website>
 	<MaterialEditor>
 

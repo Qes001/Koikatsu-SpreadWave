@@ -21,18 +21,25 @@ alpha = Opacity × MainTex.a × lerp(1, peak × RingStrength, WaveAlpha)
 
 `WaveAlpha = 0`（默认）时透明度完全由主纹理 alpha 决定，波峰只负责提亮。
 
+## 下载
+
+[Releases](../../releases/latest) 附件选一个：
+
+| 文件 | 游戏 |
+|---|---|
+| `SpreadWave.zipmod` | Koikatsu（Unity 5.6.2f1） |
+| `SpreadWave_KKS.zipmod` | Koikatsu Sunshine（Unity 2019.4.9f1） |
+
 ## 目录
 
 ```
 SpreadWave.shader          着色器源码
 参数说明.md                全参数表与调法
-SpreadWave.zipmod          KK 成品（Unity 5.6.2f1）
-SpreadWave_KKS.zipmod      KKS 成品（Unity 2019.4.9f1）
 zipmod/                     KK manifest + abdata/chara/spreadwave.unity3d
 zipmod_KKS/                 KKS 版
 UnityProject/               KK 打包工程
 UnityProject_KKS/           KKS 打包工程
-out/ out_kks/               打包输出与日志
+out/ out_kks/               打包输出与日志（含 .zipmod 成品，不入库）
 ```
 
 ## 安装
