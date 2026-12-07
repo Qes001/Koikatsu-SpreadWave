@@ -1,0 +1,26 @@
+# Unity 缓存
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.svd
+.vs/
+
+# 打包输出与日志
+out/
+out_kks/
+
+# 发行包（作为 Release 附件，不入库）
+*.zipmod
+
+# 系统文件
+Thumbs.db
+desktop.ini

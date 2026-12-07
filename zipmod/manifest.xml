@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest schema-ver="1">
+	<guid>com.dowond.kkspread.spreadwave</guid>
+	<name>SpreadWave</name>
+	<version>1.1.0</version>
+	<author>Dowond</author>
+	<description>Two-layer spread/ripple shader: main texture stays untouched, a moving brightness wave (radial / linear / symmetric) brightens it, with speed easing, peak shape, brightness decay and color ramp</description>
+	<website></website>
+	<game>Koikatsu</game>
+	<MaterialEditor>
+
+		<Shader Name="SpreadWave" AssetBundle="chara/spreadwave.unity3d">
+
+			<Property Name="MainTex" Type="Texture" Category="1 颜色" />
+			<Property Name="BaseLevel" Type="Float" Range="0,2" DefaultValue="1" Category="1 颜色" />
+			<Property Name="ColorTex" Type="Texture" Category="1 颜色" />
+			<Property Name="ColorTexStrength" Type="Float" Range="0,1" DefaultValue="0" Category="1 颜色" />
+			<Property Name="ColorA" Type="Color" DefaultValue="1,1,1,1" Category="1 颜色" />
+			<Property Name="ColorB" Type="Color" DefaultValue="1,1,1,1" Category="1 颜色" />
+			<Property Name="ColorMul" Type="Color" DefaultValue="1,1,1,1" Category="1 颜色" />
+			<Property Name="Brightness" Type="Float" Range="0,3" DefaultValue="1" Category="1 颜色" />
+			<Property Name="GlowBrightness" Type="Float" Range="0,3" DefaultValue="1" Category="1 颜色" />
+			<Property Name="HuePreserve" Type="Float" Range="0,1" DefaultValue="0.85" Category="1 颜色" />
+			<Property Name="Opacity" Type="Float" Range="0,1" DefaultValue="1" Category="1 颜色" />
+
+			<Property Name="Mode" Type="Float" Range="0,3" DefaultValue="0" Category="2 扩散" />
+			<Property Name="CenterTex" Type="Texture" Category="2 扩散" />
+			<Property Name="CenterTexStrength" Type="Float" Range="0,1" DefaultValue="1" Category="2 扩散" />
+			<Property Name="Reverse" Type="Float" Range="0,1" DefaultValue="0" Category="2 扩散" />
+			<Property Name="Speed" Type="Float" Range="0,8" DefaultValue="0.1" Category="2 扩散" />
+			<Property Name="EaseMode" Type="Float" Range="0,3" DefaultValue="3" Category="2 扩散" />
+			<Property Name="EaseAmount" Type="Float" Range="0,1" DefaultValue="0" Category="2 扩散" />
+			<Property Name="EaseCycle" Type="Float" Range="0.05,20" DefaultValue="2" Category="2 扩散" />
+			<Property Name="Phase" Type="Float" Range="0,1" DefaultValue="0" Category="2 扩散" />
+			<Property Name="CenterX" Type="Float" Range="0,1" DefaultValue="0.5" Category="2 扩散" />
+			<Property Name="CenterY" Type="Float" Range="0,1" DefaultValue="0.5" Category="2 扩散" />
+			<Property Name="Radius" Type="Float" Range="0.02,2" DefaultValue="0.5" Category="2 扩散" />
+			<Property Name="Angle" Type="Float" Range="0,360" DefaultValue="0" Category="2 扩散" />
+			<Property Name="FanAngle" Type="Float" Range="0.5,360" DefaultValue="90" Category="2 扩散" />
+
+			<Property Name="Pulse" Type="Float" Range="0,1" DefaultValue="0" Category="3 波峰" />
+			<Property Name="PulseSpeed" Type="Float" Range="0,5" DefaultValue="0.5" Category="3 波峰" />
+			<Property Name="RingFreq" Type="Float" Range="0,64" DefaultValue="8" Category="3 波峰" />
+			<Property Name="RingWidth" Type="Float" Range="0.02,1" DefaultValue="0.4" Category="3 波峰" />
+			<Property Name="RingGap" Type="Float" Range="0,1" DefaultValue="0" Category="3 波峰" />
+			<Property Name="RingSharpness" Type="Float" Range="0,1" DefaultValue="0.4" Category="3 波峰" />
+			<Property Name="PeakProfile" Type="Float" Range="0,1" DefaultValue="0" Category="3 波峰" />
+			<Property Name="RingStrength" Type="Float" Range="0,3" DefaultValue="1.2" Category="3 波峰" />
+			<Property Name="WaveAlpha" Type="Float" Range="0,1" DefaultValue="0" Category="3 波峰" />
+
+			<Property Name="Decay" Type="Float" Range="0,1" DefaultValue="0.6" Category="4 亮度衰减" />
+			<Property Name="DecayPower" Type="Float" Range="0.1,4" DefaultValue="1.5" Category="4 亮度衰减" />
+
+		</Shader>
+
+	</MaterialEditor>
+</manifest>
